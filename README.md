@@ -2,7 +2,7 @@
 
 Code and data for the paper
 
-> M. Li, A. Zhang, A. Li, Z. Di, Y. Moreno, *Critical mass shifts control of nonlinear higher-order contagion from transmission rate to seed density*.
+> M. Li, A. Zhang, A. Li, Z. Di, Y. Moreno, *Nonlinear reinforcement in higher-order contagion with a critical mass*.
 
 The model is a discrete-time SIR process on hypergraphs with infection kernel
 f(n) = n^β 1{n ≥ c_j}, c_j = ⌈θ m_j⌉. All Monte Carlo results come from direct
