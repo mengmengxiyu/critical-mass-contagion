@@ -55,7 +55,7 @@ ax.set_xlim(0.85, 160); ax.set_ylim(2.6e-5, 3.4)
 # 曲线旁直接着色标注，省去第二个图例
 ax.text(1.12, 1.55, r"$c=1$:  a single seed suffices",
         fontsize=6.6, color=st.C_COL[1], va="bottom")
-ax.text(1.12, 0.125, r"$c=2$:  spreads" "\n" r"above $\sim\!20$ seeds",
+ax.text(1.12, 0.125, r"$c=2$:  spreads between" "\n" r"20 and 50 seeds",
         fontsize=6.6, color=st.C_COL[2], va="top")
 ax.annotate(r"$c=3$:  never leaves the line," "\n" r"even at $\lambda=5$",
             xy=(47, 5.05e-3), xytext=(1.12, 9.0e-3), fontsize=6.6,

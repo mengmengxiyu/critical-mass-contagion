@@ -103,13 +103,16 @@ for ax, c in zip(axes, CS):
     ax.set_xlabel(r"$\lambda$")
     # 面板只标字母，c 与 theta 的取值由 caption 交代，避免图文重复
     st.panel_label(ax, f"({'ab'[CS.index(c)]})", x=-0.02 if c > 1 else -0.22, y=0.99)
-    # 图例落在高 R 的亮黄区，白字不可读 -> 加深色半透明底
-    # (a) 图例放右上（高 R 亮区），(b) 放左下（低 R 暗区），都不压等值线
-    lg = ax.legend(loc="upper right" if c == 1 else "lower left", labelcolor="w", ncol=1,
-                   frameon=True, fontsize=6.4,
-                   facecolor="0.15", edgecolor="none", framealpha=0.8)
-    lg.get_frame().set_boxstyle("round,pad=0.3")
 axes[0].set_ylabel(r"$\beta$")
+# (a)(b) 合用一个图例，放 (b) 左下低 R 暗区：(a) 右上放图例会盖住热图（Yamir 第二轮小问题）
+h0, l0 = axes[0].get_legend_handles_labels()
+h1, l1 = axes[1].get_legend_handles_labels()
+hs = h1[:-1] + h0[-2:] + h1[-1:]
+ls_ = l1[:-1] + [r"(a) $\lambda_c$, linearization", r"(a) $\lambda_c$, household",
+                 "(b) growth condition"]
+# 不加底色：左下 R≈0 的深色区白字本身可读，去掉底色后热图不被遮挡
+axes[1].legend(hs, ls_, loc="lower left", labelcolor="w", ncol=1, frameon=False,
+               fontsize=6.0, labelspacing=0.25, handlelength=1.8)
 
 fig.colorbar(pcm, cax=cax)
 cax.set_title(r"$R$", fontsize=8, pad=3)

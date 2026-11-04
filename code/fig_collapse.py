@@ -55,8 +55,7 @@ PANELS = [
      (0.5, 3.0), (0.960, 0.950, "right")),
     ("Y_exact", r"$\lambda_{\rm g}/\lambda_{\rm g}^{\rm MF}$",
      "(c)",
-     "mean\n" + "\n".join("$c=%d$: $%.2f$" % (c, g[g.c == c].Y_exact.mean())
-                               for c in CS),
+     None,       # 不报均值：beta=1 与 beta=3 位于 1 两侧，均值会掩盖这一差别
      (0.5, 3.0), (0.960, 0.950, "right")),
 ]
 
@@ -93,13 +92,15 @@ for ax, (col_name, ylab, panel, note, ylim, npos) in zip(axes, PANELS):
     ax.text(-0.055, 1.02, panel, transform=ax.transAxes, ha="left",
             va="bottom", fontsize=8.0, fontweight="bold")
     ax.grid(True, which="both", ls=":", lw=0.5, alpha=0.45)
-    ax.text(npos[0], npos[1], note, transform=ax.transAxes, ha=npos[2], va="top",
-            fontsize=6.4, bbox=dict(fc="w", ec="0.75", lw=0.5, alpha=0.95,
-                                    boxstyle="round,pad=0.25"))
+    if note is not None:
+        ax.text(npos[0], npos[1], note, transform=ax.transAxes, ha=npos[2], va="top",
+                fontsize=6.4, bbox=dict(fc="w", ec="0.75", lw=0.5, alpha=0.95,
+                                        boxstyle="round,pad=0.25"))
 
-# beta 用图例（只放一次，在 (a)）；c 的两簇曲线在 rho_0 上完全分开，直接标注更清楚
+# beta 用图例（只放一次，在 (b) 右下空白处；放 (a) 左下会压住 c=2, beta=3 曲线）；
+# c 的两簇曲线在 rho_0 上完全分开，直接标注更清楚
 h_b = [Line2D([], [], color=col[b], lw=1.4, label=rf"$\beta={b:g}$") for b in BET]
-axes[0].legend(handles=h_b, frameon=False, loc="lower left", fontsize=6.0,
+axes[1].legend(handles=h_b, frameon=False, loc="lower right", fontsize=6.0,
                labelspacing=0.20, handlelength=1.5, handletextpad=0.4,
                borderaxespad=0.25)
 axes[0].text(0.032, 0.062, "$c=2$ (solid)", fontsize=6.3, color="0.30",
