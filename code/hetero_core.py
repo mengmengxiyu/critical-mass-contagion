@@ -7,7 +7,7 @@
 
 模型其余部分完全不变：激活判据 n_j >= c_j，压力 n_j^beta，
 感染概率 1 - exp(-lambda * Phi_i)，同步更新，新感染当步不恢复。
-lambda*(|e_j|) 恒为 1（与本文模型一致，见 CLAUDE.md「创新点定位」）。
+lambda*(|e_j|) 恒为 1（与本文模型一致）。
 """
 import numpy as np
 from math import ceil
