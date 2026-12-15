@@ -38,7 +38,6 @@ The plotting scripts write `<figure>.pdf` (and a PNG preview) into the current d
 
 | Item in the paper | Plotting script | Data | Produced by |
 |---|---|---|---|
-| Fig. 1, kernel | `fig_kernel_comparison.py` | none | — |
 | Fig. 2(a), final size against number of seeds | `fig_seed_density.py` | `nucleation_figA.csv` | `nucleation_fig_ab.py` |
 | Fig. 2(b,c), critical seed density for several N | `fig_seed_density.py` | `seed_floor_curve.csv`, `seed_floor_N.csv` | `seed_floor.py nscan` |
 | Table 2, 100 seeds as N grows | — | `finite_size.csv`, `finite_size_raw.csv` | `finite_size.py` |
